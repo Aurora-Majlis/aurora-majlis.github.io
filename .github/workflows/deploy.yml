@@ -1,0 +1,40 @@
+name: Deploy site
+
+# Publishes site/ to the live website (GitHub Pages, branch gh-pages)
+# every time a change is merged into main. PR previews in gh-pages/pr-preview/
+# are left untouched.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy site
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Validate before publishing
+        run: python tools/validate_site.py
+
+      - name: Publish site/ to GitHub Pages
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          folder: site
+          branch: gh-pages
+          clean-exclude: pr-preview/
+          force: false
+          commit-message: "Deploy ${{ github.sha }}"

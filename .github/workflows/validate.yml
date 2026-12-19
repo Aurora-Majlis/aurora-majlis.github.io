@@ -1,0 +1,35 @@
+name: Validate site
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate site
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install Pillow (image checks)
+        run: pip install pillow
+
+      - name: Check pages, files and new images
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            python tools/validate_site.py --changed-since "origin/${{ github.base_ref }}"
+          else
+            python tools/validate_site.py
+          fi
