@@ -1,7 +1,8 @@
 name: PR preview
 
 # Every pull request gets its own preview of the website at
-#   https://<pages-site>/pr-preview/pr-<number>/
+#   https://<PAGES_BASE_URL>/pr-preview/pr-<number>/
+# and a comment on the PR with the link.
 # The preview is updated on every push to the PR and removed when it is closed.
 
 on:
@@ -32,3 +33,6 @@ jobs:
           preview-branch: gh-pages
           umbrella-dir: pr-preview
           qr-code: false
+          # The site is served from the domain root. Set the repository variable
+          # PAGES_BASE_URL to auroramajlis.com once the domain points here.
+          pages-base-url: ${{ vars.PAGES_BASE_URL || 'aurora-majlis.github.io' }}
