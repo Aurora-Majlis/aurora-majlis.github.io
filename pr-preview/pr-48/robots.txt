@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /404
+Disallow: /401
+Disallow: /style-guide
+Disallow: /pr-preview/
+
+Sitemap: https://auroramajlis.com/sitemap.xml
